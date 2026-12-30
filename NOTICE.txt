@@ -1,0 +1,31 @@
+Xpert MTB/RIF in young children, near Cape Town, South Africa, 2009-2012
+=======================================================================
+
+Source:   Bunyasi EW, Tameris M, Geldenhuys H, Schmidt B-M, Luabeya AKK,
+          Mulenga H, Scriba TJ, Hanekom WA, Mahomed H, McShane H,
+          Hatherill M. Data from: Evaluation of Xpert MTB/RIF assay in
+          induced sputum and gastric lavage samples from young children
+          with suspected tuberculosis from the MVA85A TB vaccine trial.
+          Dryad, published 2016-01-25. doi:10.5061/dryad.tt29d
+          Retrieved 2026-12-24 from its Zenodo copy, record 4932393:
+          "Diagnostic accuracy_minimalist dataset_2nd revision.xlsx"
+            (71,400 bytes, sha256
+            6e6095ef3fde7ac7197127d936988d4eb475c0579c60fa72709ff66c7c8c205c)
+          "README_for_Diagnostic accuracy_minimalist dataset_2nd revision.docx"
+            (15,617 bytes, sha256
+            b43ac6a233d8d74e5f208058c1dcfc7e3bca3686ed98ce56b26ca33ec4a78a72)
+          Both kept as they are in source/.
+
+Published: The same authors. PLoS ONE 2015, e0141623.
+          doi:10.1371/journal.pone.0141623. Open. It states the reference
+          and test definitions the workflows apply.
+
+Terms:    CC0 1.0, as Dryad publishes the data. The LICENSE file (CC0) covers
+          this repository's own files too.
+
+Changed:  Nothing in the values. scripts/convert.py writes the workbook's
+          sheet as data/xpert-children-admissions.csv (1,214 rows, 15
+          columns) and the codebook as
+          data/xpert-children-admissions_dictionary.csv. Where the file
+          differs from the codebook, the dictionary says so, with counts;
+          the values are not recoded.

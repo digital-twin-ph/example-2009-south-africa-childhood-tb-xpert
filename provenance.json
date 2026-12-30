@@ -1,0 +1,55 @@
+{
+ "schema": "fieldwork/example-provenance/1",
+ "retrieved": "2026-12-24",
+ "title": "Xpert MTB/RIF in young children, near Cape Town, South Africa, 2009-2012",
+ "source": {
+  "repository": "Dryad",
+  "doi": "10.5061/dryad.tt29d",
+  "page": "https://datadryad.org/dataset/doi:10.5061/dryad.tt29d",
+  "copy": "Zenodo record 4932393, where the files were retrieved",
+  "title": "Data from: Evaluation of Xpert® MTB/RIF assay in induced sputum and gastric lavage samples from young children with suspected tuberculosis from the MVA85A TB vaccine trial",
+  "authors": ["Erick Wekesa Bunyasi", "Michele Tameris", "Hennie Geldenhuys", "Bey-Marrie Schmidt", "Angelique Kany Kany Luabeya", "Humphrey Mulenga", "Thomas J. Scriba", "Willem A. Hanekom", "Hassan Mahomed", "Helen McShane", "Mark Hatherill"],
+  "published": "2016-01-25",
+  "files": [
+   {"name": "Diagnostic accuracy_minimalist dataset_2nd revision.xlsx", "bytes": 71400,
+    "sha256": "6e6095ef3fde7ac7197127d936988d4eb475c0579c60fa72709ff66c7c8c205c",
+    "keptAs": "source/Diagnostic accuracy_minimalist dataset_2nd revision.xlsx"},
+   {"name": "README_for_Diagnostic accuracy_minimalist dataset_2nd revision.docx", "bytes": 15617,
+    "sha256": "b43ac6a233d8d74e5f208058c1dcfc7e3bca3686ed98ce56b26ca33ec4a78a72",
+    "keptAs": "source/README_for_Diagnostic accuracy_minimalist dataset_2nd revision.docx"}
+  ]
+ },
+ "publishedIn": "Bunyasi EW and others. PLoS ONE 2015, e0141623. doi:10.1371/journal.pone.0141623. Open.",
+ "study": {
+  "setting": "the MVA85A infant TB vaccine trial, near Cape Town, South Africa",
+  "enrolment": "2009 to 2012",
+  "enrolmentSampling": "as they came (declared, DA1.1)",
+  "unit": "the admission episode; 1,214 episodes of 1,020 children, as the paper counts them"
+ },
+ "licence": "CC0-1.0, as Dryad publishes the data.",
+ "transcription": {
+  "data/xpert-children-admissions.csv": {
+   "script": "scripts/convert.py",
+   "runtime": "Python with openpyxl 3.1.5, run with python -I",
+   "rows": 1214,
+   "columns": 15,
+   "bytes": 182387,
+   "sha256": "bdd30ec59d70aec6e2ffbd01724279e5f4ba7cc9bd2d1be7b29f919124a2a7d0",
+   "writes": "each cell as the workbook stores it: whole numbers as integers, text as it is"
+  },
+  "data/xpert-children-admissions_dictionary.csv": {
+   "script": "scripts/convert.py",
+   "rows": 15,
+   "bytes": 5208,
+   "sha256": "00b926761f75abdc5e498bc2f39631a9d6e9c7f88f6ff495f5cdffd7925da853",
+   "writes": "variable, label, description, scale, source: the codebook's label and codes; where the file differs from the codebook, the finding with counts; nominal but Admission_Event, ordinal, and the identifier"
+  }
+ },
+ "limits": [
+  "The file has a row per admission episode; nothing links one child's episodes.",
+  "Which of Arm 0 and 1 is placebo is not stated.",
+  "The codebook's dates and sex are not in the file.",
+  "The rules apply the definitions as the paper states them; they are not checked against the authors' code.",
+  "Fieldwork's intervals are exact below a denominator of 300, and 100 to 100 where every observation is in the numerator; the paper's are Wilson score throughout."
+ ]
+}

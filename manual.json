@@ -1,0 +1,1143 @@
+{
+ "schema": "fieldwork/manual/1",
+ "example": "example-2009-south-africa-childhood-tb-xpert",
+ "intro": "Builds this example in Fieldwork from an empty canvas. The two files are this repository's own, chosen from a copy you have downloaded.",
+ "workflows": [
+  {
+   "name": "What happened to every specimen?",
+   "steps": [
+    {
+     "click": "#new-project",
+     "label": "New project",
+     "opens": "New project"
+    },
+    {
+     "fill": "project-name-input",
+     "label": "Name",
+     "value": "Xpert MTB/RIF in young children, Cape Town",
+     "dialog": "New project"
+    },
+    {
+     "click": "#project-create",
+     "label": "Create project",
+     "dialog": "New project"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "What happened to every specimen?"
+    },
+    {
+     "note": "1,214 admission episodes of 1,020 HIV-negative children under four, investigated for tuberculosis in the MVA85A infant vaccine trial near Cape Town, 2009–2012. Each episode was to give two induced sputum and two gastric washing samples, each tested by smear microscopy, mycobacterial culture and Xpert MTB/RIF. One row per episode."
+    },
+    {
+     "source": {
+      "what": "The Xpert MTB/RIF study's data as Dryad publishes them (doi:10.5061/dryad.tt29d, CC0): the workbook's sheet written as CSV with no value changed, and its codebook as a data dictionary",
+      "names": [
+       "xpert-children-admissions.csv",
+       "xpert-children-admissions_dictionary.csv"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "add": "table_input",
+     "as": "specimens"
+    },
+    {
+     "select": "specimens"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/xpert-children-admissions.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "file": "table-dictionary-file",
+     "label": "Its data dictionary, if it has one: CSV, Excel or Stata, one row per variable",
+     "path": "data/xpert-children-admissions_dictionary.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "The results are words in the file where the codebook gives codes, and Xpert_GW_1 alone writes -ve, +ve, .m and .i: the dictionary describes each column's values. Nothing is recoded."
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "nonymised study_Identification_Number, Arm, AAFB_IS_1, MTB_Culture_IS_1, Xpert_IS_1, AAFB_IS_2, MTB_Culture_IS_2, Xpert_IS_2, AAFB_GW_1, MTB_Culture_GW_1, Xpert_GW_1, AAFB_GW_2, MTB_Culture_GW_2, Xpert_GW_2",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "Admission_Event",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The 1,214 admission episodes"
+    },
+    {
+     "note": "The dictionary states every result column as categories, so each is counted by value. Accept its descriptions first."
+    },
+    {
+     "select": "specimens"
+    },
+    {
+     "click": "#describe-columns",
+     "label": "Describe columns…",
+     "opens": "What the columns mean"
+    },
+    {
+     "click": "#columns-accept-all",
+     "label": "Accept every proposal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-save",
+     "label": "Save",
+     "dialog": "What the columns mean"
+    },
+    {
+     "add": "descriptive_statistics",
+     "as": "described"
+    },
+    {
+     "connect": {
+      "from": "specimens",
+      "to": "described",
+      "port": "records"
+     }
+    },
+    {
+     "select": "described"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Descriptive statistics"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "add": "table_output",
+     "as": "described-shown"
+    },
+    {
+     "connect": {
+      "from": "described",
+      "to": "described-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "described-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Every result, counted"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "each sample's smear, culture and Xpert results counted: contaminated cultures, mycobacteria other than tuberculosis (mott), invalid and missing Xpert runs",
+     "check": "Every result, counted"
+    }
+   ]
+  },
+  {
+   "name": "How well does Xpert find tuberculosis in induced sputum and in gastric washings?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "How well does Xpert find tuberculosis in induced sputum and in gastric washings?"
+    },
+    {
+     "note": "The same 1,214 episodes, read as the study reads them: one episode is one admission, and Xpert on two samples of a kind is compared with culture of all four samples."
+    },
+    {
+     "source": {
+      "what": "The Xpert MTB/RIF study's data as Dryad publishes them (doi:10.5061/dryad.tt29d, CC0): the workbook's sheet written as CSV with no value changed, and its codebook as a data dictionary",
+      "names": [
+       "xpert-children-admissions.csv",
+       "xpert-children-admissions_dictionary.csv"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "add": "table_input",
+     "as": "tested"
+    },
+    {
+     "select": "tested"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/xpert-children-admissions.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "file": "table-dictionary-file",
+     "label": "Its data dictionary, if it has one: CSV, Excel or Stata, one row per variable",
+     "path": "data/xpert-children-admissions_dictionary.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "nonymised study_Identification_Number, MTB_Culture_IS_1, Xpert_IS_1, MTB_Culture_IS_2, Xpert_IS_2, MTB_Culture_GW_1, Xpert_GW_1, MTB_Culture_GW_2, Xpert_GW_2",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "Admission_Event",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The 1,214 episodes, their cultures and Xpert runs"
+    },
+    {
+     "note": "The study's reference: tuberculosis where culture of any of the four samples grew Mycobacterium tuberculosis; no tuberculosis only where all four cultures were negative. An episode with a contaminated, missing or mott culture and no positive one has no complete reference, and is left out of the table, as the study leaves it out."
+    },
+    {
+     "note": "Xpert on two samples of a kind: positive where either is positive, negative only where both are negative; otherwise not complete. Xpert_GW_1 writes +ve and -ve where the others write mtb present and no mtb, and the rules read each as its column writes it."
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "reference"
+    },
+    {
+     "select": "reference"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "tested",
+      "to": "reference",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "reference"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:MTBCultureIS1",
+     "shown": "MTB_Culture_IS_1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "mtb positive",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:MTBCultureIS2",
+     "shown": "MTB_Culture_IS_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "mtb positive",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:MTBCultureGW1",
+     "shown": "MTB_Culture_GW_1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"2\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "mtb positive",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"0\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:MTBCultureGW2",
+     "shown": "MTB_Culture_GW_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-group=\"3\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "mtb positive",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "tb_culture",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "positive",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:MTBCultureIS1",
+     "shown": "MTB_Culture_IS_1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "negative for mtb",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"1\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:MTBCultureIS2",
+     "shown": "MTB_Culture_IS_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "negative for mtb",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"1\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:MTBCultureGW1",
+     "shown": "MTB_Culture_GW_1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"2\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "negative for mtb",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"1\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"3\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:MTBCultureGW2",
+     "shown": "MTB_Culture_GW_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"3\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-group=\"0\"][data-condition=\"3\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "negative for mtb",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "tb_culture",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"1\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:XpertIS1",
+     "shown": "Xpert_IS_1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "mtb present",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"2\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:XpertIS2",
+     "shown": "Xpert_IS_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"2\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "mtb present",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "xpert_induced_sputum",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"2\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "positive",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:XpertIS1",
+     "shown": "Xpert_IS_1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "no mtb",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"3\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:XpertIS2",
+     "shown": "Xpert_IS_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "no mtb",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "xpert_induced_sputum",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"3\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:XpertGW1",
+     "shown": "Xpert_GW_1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "+ve",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"4\"][data-part=\"add-group\"]",
+     "label": "+ or",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:XpertGW2",
+     "shown": "Xpert_GW_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"4\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-group=\"1\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "mtb present",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "xpert_gastric_washing",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"4\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "positive",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add",
+     "label": "+ Add a rule",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"5\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:XpertGW1",
+     "shown": "Xpert_GW_1",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"5\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"5\"][data-group=\"0\"][data-condition=\"0\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "-ve",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "[data-rule=\"5\"][data-group=\"0\"][data-part=\"add-condition\"]",
+     "label": "+ and",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"5\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"field\"]",
+     "label": "Field",
+     "value": "fwa:XpertGW2",
+     "shown": "Xpert_GW_2",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"5\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"comparator\"]",
+     "label": "Comparator",
+     "value": "equals",
+     "shown": "is",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"5\"][data-group=\"0\"][data-condition=\"1\"][data-part=\"value\"]",
+     "label": "Value",
+     "value": "no mtb",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"5\"][data-then=\"0\"][data-part=\"predicate\"]",
+     "label": "Conclusion name",
+     "value": "xpert_gastric_washing",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"5\"][data-then=\"0\"][data-part=\"conclusion\"]",
+     "label": "Conclusion value",
+     "value": "negative",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-otherwise",
+     "label": "+ Add an otherwise",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-otherwise=\"0\"][data-otherwise-part=\"column\"]",
+     "label": "Column the otherwise gives a value to",
+     "value": "tb_culture",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-otherwise=\"0\"][data-otherwise-part=\"value\"]",
+     "label": "Value where no rule gave one",
+     "value": "not complete",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-otherwise",
+     "label": "+ Add an otherwise",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-otherwise=\"1\"][data-otherwise-part=\"column\"]",
+     "label": "Column the otherwise gives a value to",
+     "value": "xpert_induced_sputum",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-otherwise=\"1\"][data-otherwise-part=\"value\"]",
+     "label": "Value where no rule gave one",
+     "value": "not complete",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-otherwise",
+     "label": "+ Add an otherwise",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-otherwise=\"2\"][data-otherwise-part=\"column\"]",
+     "label": "Column the otherwise gives a value to",
+     "value": "xpert_gastric_washing",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-otherwise=\"2\"][data-otherwise-part=\"value\"]",
+     "label": "Value where no rule gave one",
+     "value": "not complete",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "ruleset-label",
+     "label": "Label",
+     "value": "Culture of four samples, and Xpert on two of each kind, as the study reads them"
+    },
+    {
+     "click": "[data-label-form=\"ruleset-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "study_design",
+     "as": "design"
+    },
+    {
+     "select": "design"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"diagnostic-accuracy\"])",
+     "label": "diagnostic-accuracy",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "design-period",
+     "label": "Study period, as it should read in a title",
+     "value": "2009–2012",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "design-unit",
+     "label": "Unit of analysis: what one row counts",
+     "value": "admission episodes",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"SRC.6\"])",
+     "label": "Collected for this study",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "[data-slot=\"method\"][data-slot-question=\"SRC\"]",
+     "label": "method",
+     "value": "the diagnostic investigations of children with suspected tuberculosis in the MVA85A infant TB vaccine trial near Cape Town",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "note": "Who allocated an exposure: every admission had both tests on every sample taken, so no exposure was allocated, and this question is left unanswered."
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"T1.1\"])",
+     "label": "One period",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "note": "Children in the trial were admitted for investigation when they met its criteria: weight loss, a cough for more than two weeks, failure to thrive, a positive tuberculin or QuantiFERON test, or a new household contact with tuberculosis. No one was chosen by a test result, so they came as they came, and the predictive values are reported at this setting's prevalence."
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"DA1.1\"])",
+     "label": "As they came: consecutively, or at random",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#design-next",
+     "label": "Next",
+     "dialog": "Study design"
+    },
+    {
+     "click": "label.design-choice:has(input[value=\"G1.1\"])",
+     "label": "No",
+     "dialog": "Study design"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Study design"
+    },
+    {
+     "fill": "design-label",
+     "label": "Label",
+     "value": "A diagnostic accuracy study, children investigated as they came"
+    },
+    {
+     "add": "table_output",
+     "as": "reference-shown"
+    },
+    {
+     "connect": {
+      "from": "reference",
+      "to": "reference-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "reference-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Each episode, with the culture reference and Xpert on each kind of sample"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "two_by_two",
+     "as": "accuracy"
+    },
+    {
+     "connect": {
+      "from": "reference",
+      "to": "accuracy",
+      "port": "records"
+     }
+    },
+    {
+     "connect": {
+      "from": "design",
+      "to": "accuracy",
+      "port": "design"
+     }
+    },
+    {
+     "select": "accuracy"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has(#twobytwo-rows)",
+     "label": "Each row is one subject, as in a line list",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-outcome",
+     "label": "Outcome column",
+     "value": "tb_culture",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-case",
+     "label": "Case",
+     "value": "positive",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-noncase",
+     "label": "Non-case",
+     "value": "negative",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"xpert_induced_sputum\"])",
+     "label": "xpert_induced_sputum",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "label.check:has([data-twobytwo-exposure=\"xpert_gastric_washing\"])",
+     "label": "xpert_gastric_washing",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-exposed",
+     "label": "Exposed",
+     "value": "positive",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-unexposed",
+     "label": "Unexposed",
+     "value": "negative",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "choose": "twobytwo-level",
+     "label": "Interval level",
+     "value": "95",
+     "shown": "95%",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Two-by-two table"
+    },
+    {
+     "fill": "twobytwo-label",
+     "label": "Label",
+     "value": "Xpert on two samples of each kind against culture of four"
+    },
+    {
+     "add": "table_output",
+     "as": "accuracy-shown"
+    },
+    {
+     "connect": {
+      "from": "accuracy",
+      "to": "accuracy-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "accuracy-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Xpert on two samples of each kind against culture of four"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "sensitivity low for both kinds of sample, 8 of 30 and 7 of 31, specificity near 100%, and the predictive values at this setting's prevalence",
+     "check": "Xpert on two samples of each kind against culture of four"
+    }
+   ]
+  }
+ ]
+}
