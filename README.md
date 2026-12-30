@@ -12,7 +12,7 @@ using the data the study's authors published on Dryad.
 | `data/xpert-children-admissions_dictionary.csv` | Each column described: the codebook's descriptions, and where the file differs from the codebook, with counts |
 | `source/Diagnostic accuracy_minimalist dataset_2nd revision.xlsx` | The workbook as Dryad publishes it |
 | `source/README_for_Diagnostic accuracy_minimalist dataset_2nd revision.docx` | The authors' codebook |
-| `fieldwork-project.json.gz` | The Fieldwork project, two workflows (below) |
+| `fieldwork-project.json.gz` | The Fieldwork project, three workflows (below) |
 | `manual.json` | The steps that build the project from an empty canvas, as the Manual tab shows them |
 | `scripts/convert.py` | Writes the CSV and the dictionary from the workbook, changing no value |
 | `NOTICE.txt`, `provenance.json` | Where the data come from, their terms, and what was done |
@@ -87,12 +87,28 @@ Fieldwork reports 100 to 100; the paper gives 99.6 to 100 for 893 of 893.
 checks each one. The Validation Lab checks the intervals and likelihood ratios against scipy and statsmodels
 (check 70).
 
+**3. Does gastric washing find more than induced sputum, in the same admissions?** Each admission gave both kinds of
+sample, so Two-by-two compares them as pairs, declared "done on the same subjects". An admission positive on one and
+negative on the other is what tells the two apart, and McNemar's test reads those pairs:
+
+| Admissions | Pairs | Both positive | Induced sputum only | Gastric washing only | Both negative | McNemar p | Exact p |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Culture positive (sensitivity) | 30 | 3 | 5 | 3 | 19 | 0.48 | 0.73 |
+| Culture negative (specificity) | 870 | 0 | 0 | 5 | 865 | 0.025 | 0.063 |
+| Every admission with both Xpert results | 1,102 | 3 | 5 | 9 | 1,085 | 0.29 | 0.42 |
+
+**Where this differs from the paper.** The paper compares the sensitivities (p = 0.711) and specificities (p = 0.025)
+by a two-sample test of proportions: both p values come out exactly from 8 of 30 against 7 of 31, and 893 of 893
+against 885 of 890. That test treats the two samples as if they came from different children. Read as pairs, the
+sensitivities give p = 0.48 (McNemar) on 30 admissions with both results, and the specificities 0.025, or 0.063 by the
+exact test.
+
 ## Not in this example
 
-**Induced sputum against gastric washing in the same children.** The paper compares the two kinds of sample within
-each admission, by McNemar's test: of the 42 episodes positive on any test, 9 were positive on induced sputum only,
-23 on gastric washing only, and 10 on both. Fieldwork's two-by-two table has matched pairs only as case-control sets,
-which would misname the two samples, so this comparison is not built here.
+**The yield of each kind of sample, culture or Xpert.** The paper counts an admission positive on induced sputum where
+either culture or either Xpert run was, and negative where all four were: 19 of 1,028 for induced sputum and 33 of
+1,017 for gastric washing. Read as pairs against culture, that comparison would be read against itself, so it is not
+built. Of the 901 admissions complete on both, 9 were positive on induced sputum alone and 17 on gastric washing alone.
 
 ## Limits
 
